@@ -10,17 +10,18 @@ import java.util.Map;
 
 public class JsonView implements View {
 
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
     @Override
     public void render(final Map<String, ?> model, final HttpServletRequest request, HttpServletResponse response) throws Exception {
-        final var mapper = new ObjectMapper();
         response.setContentType(MediaType.APPLICATION_JSON_UTF8_VALUE);
         final var outputStream = response.getOutputStream();
 
         if (model.size() == 1) {
-            mapper.writeValue(outputStream, model.values().iterator().next());
+            OBJECT_MAPPER.writeValue(outputStream, model.values().iterator().next());
             return;
         }
 
-        mapper.writeValue(outputStream, model);
+        OBJECT_MAPPER.writeValue(outputStream, model);
     }
 }
